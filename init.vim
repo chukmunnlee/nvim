@@ -96,6 +96,15 @@ set cursorline
 "autocmd FileType yml setlocal tabstop=2 expandtab shiftwidth=2
 "nnoremap <silent> <leader>ff :Files<CR>
 
+" Use 2 spaces instead of 4 when pressing Tab in Rust (.rs) files.
+" Disable rust.vim's default recommended style (which forces 4-space indents)
+" and explicitly configure 2-space indentation for Rust buffers.
+let g:rust_recommended_style = 0
+augroup rust_indent
+  autocmd!
+  autocmd FileType rust setlocal tabstop=2 softtabstop=2 shiftwidth=2 expandtab
+augroup END
+
 set backupdir=~/.vimbackup
 set directory=~/.vimbackup
 
