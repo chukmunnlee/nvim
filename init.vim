@@ -106,6 +106,15 @@ augroup rust_indent
   autocmd FileType rust setlocal tabstop=2 softtabstop=2 shiftwidth=2 expandtab
 augroup END
 
+" Use 2 spaces instead of 4 when pressing Tab in Python (.py) files.
+" Disable Neovim's default python_recommended_style (which forces 4-space indents)
+" and explicitly configure 2-space indentation for Python buffers.
+let g:python_recommended_style = 0
+augroup python_indent
+  autocmd!
+  autocmd FileType python setlocal tabstop=2 softtabstop=2 shiftwidth=2 expandtab
+augroup END
+
 set backupdir=~/.vimbackup
 set directory=~/.vimbackup
 
