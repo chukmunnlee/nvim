@@ -5,6 +5,10 @@
 " It is recommended to make changes after sourcing debian.vim since it alters
 " the value of the 'compatible' option.
 
+" Disable netrw at the very start of init.vim (recommended by nvim-tree.lua)
+let g:loaded_netrw = 1
+let g:loaded_netrwPlugin = 1
+
 " This line should not be removed as it ensures that various options are
 " properly set to work with the Vim-related packages available in Debian.
 runtime! debian.vim
@@ -34,7 +38,9 @@ NeoBundle 'jlanzarotta/bufexplorer.git'
 "NeoBundle 'mattn/emmet-vim.git'
 NeoBundle 'Yggdroot/indentLine.git'
 NeoBundle 'mustache/vim-mustache-handlebars.git'
-NeoBundle 'scrooloose/nerdtree.git'
+"NeoBundle 'scrooloose/nerdtree.git'
+"NeoBundle 'nvim-tree/nvim-web-devicons'
+NeoBundle 'nvim-tree/nvim-tree.lua'
 NeoBundle 'kien/rainbow_parentheses.vim.git'
 "NeoBundle 'majutsushi/tagbar.git'
 NeoBundle 'vim-airline/vim-airline.git'
@@ -228,7 +234,7 @@ let g:loaded_matchparen=1
 "let g:go_fmt_autosave = 0
 
 autocmd FileType typescript :set makeprg=tsc\ %
-"autocmd FileType gdscript,gdshader let b:coc_root_patterns = ['project.godot', '.godot']
+autocmd FileType gdscript,gdshader let b:coc_root_patterns = ['project.godot', '.godot']
 
 autocmd QuickFixCmdPost [^1]* nested cwindow
 autocmd QuickFixCmdPost 1* nested lwindow
@@ -238,7 +244,7 @@ set conceallevel=0
 let g:vim_json_syntax_conceal=-1
 let g:indentLine_conceallevel=0
 
-let NERDTreeIgnore = ['^tags$', '^.*\.pyc$', '^.*\.class$', 'node_modules', 'dist', 'target']
+"let NERDTreeIgnore = ['^tags$', '^.*\.pyc$', '^.*\.class$', 'node_modules', 'dist', 'target']
 "let g:NERDTreeWinPos = "right"
 
 "let g:tagbar_type_typescript = {
@@ -259,6 +265,7 @@ let $FZF_DEFAULT_COMMAND='ag -l -g ""'
 set rtp+=~/.fzf
 
 command Fz Files
+command! -nargs=* -complete=dir TreeToggle NvimTreeToggle <args>
 "
 " setup mapping to call :LazyGit
 nnoremap <silent> <leader>gg :LazyGit<CR>
@@ -305,5 +312,29 @@ lua << EOF
       end
     end,
   })
+
+  -- nvim-tree.lua setup
+  local ok_nvim_tree, nvim_tree = pcall(require, 'nvim-tree')
+  if ok_nvim_tree then
+    nvim_tree.setup({
+      renderer = {
+        add_trailing = true,
+        icons = {
+          show = {
+            file = false,
+            folder = false,
+            folder_arrow = false,
+            git = false,
+            modified = false,
+            diagnostics = false,
+            bookmarks = false,
+          },
+        },
+      },
+      filters = {
+        custom = { '^tags$', '\\.pyc$', '\\.class$', '^node_modules$', '^dist$', '^target$' },
+      },
+    })
+  end
 EOF
 
