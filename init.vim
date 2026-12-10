@@ -273,6 +273,26 @@ nnoremap <silent> <leader>gg :LazyGit<CR>
 nnoremap <silent> <leader>ff :Files<CR>
 nnoremap <silent> <leader>ag :Ag<CR>
 
+" GoTo code navigation (coc.nvim)
+nmap <silent> gd <Plug>(coc-definition)
+nmap <silent> gy <Plug>(coc-type-definition)
+nmap <silent> gi <Plug>(coc-implementation)
+nmap <silent> gr <Plug>(coc-references)
+
+" Show symbol documentation in preview window (falls back to built-in K)
+function! ShowDocumentation()
+  if CocAction('hasProvider', 'hover')
+    call CocActionAsync('doHover')
+  else
+    call feedkeys('K', 'in')
+  endif
+endfunction
+nnoremap <silent> K :call ShowDocumentation()<CR>
+
+" Fuzzy-search symbols in current buffer / workspace (coc.nvim)
+nnoremap <silent> <leader>o :<C-u>CocList outline<CR>
+nnoremap <silent> <leader>s :<C-u>CocList symbols<CR>
+
 " Scroll coc.nvim floating documentation popups with <C-f> (down) and <C-b> (up)
 nnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
 nnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
@@ -318,21 +338,38 @@ lua << EOF
   local ok_nvim_tree, nvim_tree = pcall(require, 'nvim-tree')
   if ok_nvim_tree then
     nvim_tree.setup({
+      git = {
+        enable = true,
+      },
       renderer = {
         add_trailing = true,
+        highlight_git = 'name',
         icons = {
+          git_placement = 'after',
           show = {
             file = false,
             folder = false,
             folder_arrow = false,
-            git = false,
+            git = true,
             modified = false,
             diagnostics = false,
             bookmarks = false,
           },
+          glyphs = {
+            git = {
+              unstaged  = 'M',
+              staged    = 'S',
+              unmerged  = 'U',
+              renamed   = 'R',
+              untracked = '?',
+              deleted   = 'D',
+              ignored   = '!',
+            },
+          },
         },
       },
       filters = {
+        git_ignored = true, -- press I inside nvim-tree to toggle gitignored files
         custom = { '^tags$', '\\.pyc$', '\\.class$', '^node_modules$', '^dist$', '^target$' },
       },
     })
