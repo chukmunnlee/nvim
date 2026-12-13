@@ -20,5 +20,6 @@
     "typescript": "html",
     "javascript": "html"
   },
-  "emmet.showExpandedAbbreviation": "always"
+  "emmet.showExpandedAbbreviation": "always",
+  "outline.autoHide": true
 }
