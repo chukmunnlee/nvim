@@ -267,6 +267,7 @@ set rtp+=~/.fzf
 command Fz Files
 command! -nargs=* -complete=dir TreeToggle NvimTreeToggle <args>
 command! -nargs=* -complete=dir Browse NvimTreeToggle <args>
+command! -nargs=* Outline CocList outline <args>
 "
 " setup mapping to call :LazyGit
 nnoremap <silent> <leader>gg :LazyGit<CR>
